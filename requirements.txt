@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────────────────────
+# QuantumScan — Bone Fracture Detection System
+# Python Dependencies
+# Install with:  pip install -r requirements.txt
+# Recommended Python version: 3.9 – 3.10
+# ─────────────────────────────────────────────────────────────
+
+# ── Web Framework & API ───────────────────────────────────────
+streamlit>=1.32.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+
+# ── Deep Learning ─────────────────────────────────────────────
+tensorflow>=2.13.0,<2.16.0
+
+# ── Image Processing ─────────────────────────────────────────
+opencv-python>=4.9.0
+Pillow>=10.0.0
+
+# ── Data Science & ML ────────────────────────────────────────
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# ── Visualisation ─────────────────────────────────────────────
+matplotlib>=3.7.0
+seaborn>=0.13.0
+
+# ── Report Generation ─────────────────────────────────────────
+fpdf2>=2.7.0
+python-docx>=1.1.0
+
+# ── HTTP Client (used in test_system.py) ─────────────────────
+requests>=2.31.0
+
+# ── File Upload Support (FastAPI) ────────────────────────────
+python-multipart>=0.0.9
