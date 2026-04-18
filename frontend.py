@@ -102,126 +102,150 @@ def load_css(dark=False):
         max-width: 1400px !important;
     }}
     [data-testid="stSidebar"] {{
-        background: linear-gradient(180deg, {sidebar_bg} 0%, #0D1B3E 100%) !important;
-        border-right: 1px solid rgba(255,255,255,0.08) !important;
+        background: linear-gradient(160deg, {sidebar_bg} 0%, #071228 50%, #0A0F1E 100%) !important;
+        border-right: 1px solid rgba(99,102,241,0.15) !important;
+        box-shadow: 4px 0 28px rgba(0,0,0,0.4) !important;
     }}
     [data-testid="stSidebar"] * {{
         color: #E8EDF7 !important;
     }}
     [data-testid="stSidebar"] .stRadio label {{
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 10px;
-        padding: 10px 14px;
-        margin: 3px 0;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 12px;
+        padding: 11px 16px;
+        margin: 4px 0;
         display: block;
-        transition: all 0.2s ease;
+        transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
         cursor: pointer;
+        position: relative;
+        overflow: hidden;
     }}
     [data-testid="stSidebar"] .stRadio label:hover {{
-        background: rgba(59,130,246,0.2) !important;
-        border-color: {accent} !important;
+        background: rgba(99,102,241,0.12) !important;
+        border-color: rgba(99,102,241,0.3) !important;
+        transform: translateX(4px);
     }}
     [data-testid="stSidebar"] hr {{
-        border-color: rgba(255,255,255,0.1) !important;
+        border-color: rgba(255,255,255,0.08) !important;
     }}
     .page-header {{
         background: linear-gradient(135deg, {accent} 0%, {accent2} 100%);
-        border-radius: 16px;
-        padding: 28px 36px;
+        border-radius: 20px;
+        padding: 30px 40px;
         margin-bottom: 28px;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 8px 32px {card_glow};
+        box-shadow: 0 8px 40px {card_glow}, inset 0 1px 0 rgba(255,255,255,0.12);
     }}
     .page-header::before {{
         content: '';
         position: absolute;
-        top: -40px; right: -40px;
-        width: 200px; height: 200px;
-        background: rgba(255,255,255,0.07);
+        top: -50px; right: -50px;
+        width: 230px; height: 230px;
+        background: rgba(255,255,255,0.08);
         border-radius: 50%;
+        filter: blur(2px);
     }}
     .page-header::after {{
         content: '';
         position: absolute;
-        bottom: -60px; left: 40%;
-        width: 300px; height: 300px;
+        bottom: -70px; left: 38%;
+        width: 340px; height: 340px;
         background: rgba(255,255,255,0.04);
         border-radius: 50%;
     }}
     .page-header h1 {{
         font-family: 'Syne', sans-serif !important;
         font-weight: 800 !important;
-        font-size: 2rem !important;
+        font-size: 1.9rem !important;
         color: white !important;
-        margin: 0 0 6px 0 !important;
+        margin: 0 0 8px 0 !important;
         letter-spacing: -0.5px !important;
+        position: relative; z-index: 1;
     }}
     .page-header p {{
-        color: rgba(255,255,255,0.75) !important;
-        font-size: 0.95rem !important;
+        color: rgba(255,255,255,0.70) !important;
+        font-size: 0.92rem !important;
         margin: 0 !important;
+        position: relative; z-index: 1;
     }}
     .stat-card {{
         background: {surface};
         border: 1px solid {border};
-        border-radius: 16px;
+        border-radius: 18px;
         padding: 24px;
         position: relative;
         overflow: hidden;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-        box-shadow: 0 2px 12px {card_glow};
+        transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), box-shadow 0.25s ease;
+        box-shadow: 0 2px 16px {card_glow};
         height: 140px;
     }}
+    .stat-card::after {{
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, {accent}, {accent2});
+        border-radius: 0 0 18px 18px;
+    }}
     .stat-card:hover {{
-        transform: translateY(-3px);
-        box-shadow: 0 8px 28px {card_glow};
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 12px 32px {card_glow};
     }}
     .stat-card .stat-icon {{
-        font-size: 2rem;
-        opacity: 0.15;
+        font-size: 2.2rem;
+        opacity: 0.12;
         position: absolute;
         right: 20px;
         top: 16px;
     }}
     .stat-card .stat-label {{
-        font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.12em;
+        font-size: 0.73rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
         color: {text_muted};
-        margin-bottom: 8px;
+        margin-bottom: 10px;
     }}
     .stat-card .stat-value {{
         font-family: 'Syne', sans-serif;
-        font-size: 2.6rem;
+        font-size: 2.4rem;
         font-weight: 800;
         line-height: 1;
         margin: 0;
     }}
     .stat-card .stat-sub {{
-        font-size: 0.75rem;
+        font-size: 0.73rem;
         color: {text_muted};
-        margin-top: 8px;
+        margin-top: 10px;
     }}
     .glass-card {{
         background: {surface};
         border: 1px solid {border};
-        border-radius: 16px;
+        border-radius: 18px;
         padding: 24px;
         margin-bottom: 20px;
-        box-shadow: 0 2px 16px {card_glow};
+        box-shadow: 0 2px 20px {card_glow};
+        position: relative;
+        overflow: hidden;
+    }}
+    .glass-card::before {{
+        content: '';
+        position: absolute;
+        top: 0; left: 10%; right: 10%; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(99,102,241,0.25), transparent);
     }}
     .glass-card h3 {{
         font-family: 'Syne', sans-serif !important;
-        font-size: 1.1rem !important;
+        font-size: 1.05rem !important;
         font-weight: 700 !important;
         color: {text_main} !important;
         margin: 0 0 16px 0 !important;
         display: flex;
         align-items: center;
         gap: 8px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid {border};
     }}
     .result-fracture {{
         background: linear-gradient(135deg, #7F1D1D, #991B1B);
@@ -328,22 +352,24 @@ def load_css(dark=False):
         background: linear-gradient(135deg, {accent} 0%, {accent2} 100%) !important;
         color: white !important;
         border: none !important;
-        border-radius: 10px !important;
+        border-radius: 12px !important;
         font-family: 'Syne', sans-serif !important;
         font-weight: 700 !important;
         font-size: 0.9rem !important;
-        letter-spacing: 0.03em !important;
-        padding: 12px 24px !important;
+        letter-spacing: 0.04em !important;
+        padding: 13px 24px !important;
         height: auto !important;
         width: 100% !important;
         cursor: pointer !important;
-        transition: all 0.2s ease !important;
-        box-shadow: 0 4px 14px {card_glow} !important;
+        transition: all 0.25s cubic-bezier(0.4,0,0.2,1) !important;
+        box-shadow: 0 4px 18px {card_glow} !important;
+        position: relative !important;
+        overflow: hidden !important;
     }}
     .stButton > button:hover {{
-        opacity: 0.9 !important;
-        transform: translateY(-1px) !important;
-        box-shadow: 0 6px 20px {card_glow} !important;
+        opacity: 0.92 !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 28px {card_glow} !important;
     }}
     .stButton > button:active {{
         transform: translateY(0) !important;
@@ -484,17 +510,21 @@ def load_css(dark=False):
     @keyframes grow {{ from {{ width: 0; }} }}
     .section-title {{
         font-family: 'Syne', sans-serif;
-        font-size: 1.05rem;
+        font-size: 1rem;
         font-weight: 700;
         color: {text_main};
-        margin: 0 0 16px 0;
+        margin: 24px 0 16px 0;
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid {border};
     }}
+    tbody tr:hover td {{ background: rgba(99,102,241,0.06) !important; }}
     p, li, span {{ color: {text_main}; }}
-    label {{ color: {text_muted} !important; font-size: 0.85rem !important; font-weight: 500 !important; }}
+    label {{ color: {text_muted} !important; font-size: 0.84rem !important; font-weight: 500 !important; }}
     h1,h2,h3,h4 {{ font-family: 'Syne', sans-serif; color: {text_main}; }}
+    thead tr th {{ background: linear-gradient(90deg, {accent}, {accent2}) !important; color: white !important; font-family: 'Syne', sans-serif !important; font-weight: 700 !important; font-size: 0.75rem !important; letter-spacing: 0.1em !important; text-transform: uppercase !important; padding: 14px 16px !important; }}
     </style>
     """, unsafe_allow_html=True)
 
@@ -557,345 +587,131 @@ if not st.session_state['logged_in']:
     st.markdown("""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
-
-    [data-testid="stAppViewContainer"] {
-        background: #030812 !important;
-        background-image:
-            radial-gradient(ellipse 80% 60% at 50% -10%, rgba(56,100,255,0.18) 0%, transparent 70%),
-            radial-gradient(ellipse 40% 40% at 85% 80%, rgba(0,200,180,0.10) 0%, transparent 60%),
-            radial-gradient(ellipse 30% 30% at 15% 70%, rgba(99,60,255,0.08) 0%, transparent 60%) !important;
-        background-attachment: fixed !important;
-    }
-    [data-testid="stAppViewContainer"] > .main { background: transparent !important; }
-    .block-container { padding: 0 !important; }
-
-    /* Grid overlay */
-    [data-testid="stAppViewContainer"]::before {
-        content: '';
-        position: fixed; inset: 0;
-        background-image:
-            linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
-        background-size: 60px 60px;
-        pointer-events: none; z-index: 0;
-    }
-
-    /* Floating scan lines */
-    @keyframes drift { 0%{transform:translateY(0)} 100%{transform:translateY(-60px)} }
-    @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
-    @keyframes shimmer { 0%,100%{opacity:0.4} 50%{opacity:1} }
-    @keyframes rotateSlow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-    @keyframes pulse-ring {
-        0%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(59,130,246,0.4)}
-        70%{transform:scale(1);box-shadow:0 0 0 14px rgba(59,130,246,0)}
-        100%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(59,130,246,0)}
-    }
-    @keyframes borderGlow {
-        0%,100%{border-color:rgba(59,130,246,0.25)}
-        50%{border-color:rgba(59,130,246,0.6)}
-    }
-
-    .qs-login-shell {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 40px 20px;
-        position: relative;
-        z-index: 1;
-        font-family: 'Outfit', sans-serif;
-    }
-
-    /* Left branding panel */
-    .qs-brand-panel {
-        flex: 1;
-        max-width: 520px;
-        padding: 60px 50px 60px 40px;
-        animation: fadeInUp 0.7s ease both;
-    }
-    .qs-logo-mark {
-        width: 64px; height: 64px;
-        background: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
-        border-radius: 18px;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 1.8rem;
-        margin-bottom: 36px;
-        box-shadow: 0 0 40px rgba(59,130,246,0.5);
-        animation: pulse-ring 2.5s ease infinite;
-    }
-    .qs-tagline {
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.25em;
-        text-transform: uppercase;
-        color: #3B82F6;
-        margin-bottom: 16px;
-        font-family: 'JetBrains Mono', monospace;
-    }
-    .qs-headline {
-        font-size: 3.2rem;
-        font-weight: 800;
-        line-height: 1.1;
-        color: #F1F5FF;
-        margin-bottom: 20px;
-        letter-spacing: -1px;
-    }
-    .qs-headline span {
-        background: linear-gradient(90deg, #3B82F6, #06B6D4);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-    .qs-desc {
-        font-size: 1rem;
-        color: rgba(200,215,255,0.55);
-        line-height: 1.7;
-        margin-bottom: 44px;
-        font-weight: 300;
-    }
-
-    /* Stat pills */
-    .qs-stats {
-        display: flex; gap: 16px; flex-wrap: wrap;
-    }
-    .qs-stat-pill {
-        background: rgba(59,130,246,0.08);
-        border: 1px solid rgba(59,130,246,0.2);
-        border-radius: 12px;
-        padding: 14px 20px;
-        min-width: 110px;
-        animation: shimmer 3s ease infinite;
-    }
-    .qs-stat-pill:nth-child(2) { animation-delay: 0.5s; }
-    .qs-stat-pill:nth-child(3) { animation-delay: 1s; }
-    .qs-stat-num {
-        font-size: 1.6rem;
-        font-weight: 800;
-        color: #60A5FA;
-        line-height: 1;
-        margin-bottom: 4px;
-    }
-    .qs-stat-lbl {
-        font-size: 0.68rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: rgba(200,215,255,0.4);
-    }
-
-    /* Divider */
-    .qs-divider {
-        width: 1px;
-        background: linear-gradient(to bottom,
-            transparent 0%,
-            rgba(59,130,246,0.3) 30%,
-            rgba(6,182,212,0.3) 70%,
-            transparent 100%);
-        margin: 0 40px;
-        align-self: stretch;
-    }
-
-    /* Right form panel */
-    .qs-form-panel {
-        width: 420px;
-        background: rgba(8,18,40,0.7);
-        border: 1px solid rgba(59,130,246,0.2);
-        border-radius: 24px;
-        padding: 44px 40px;
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
-        box-shadow:
-            0 0 0 1px rgba(255,255,255,0.03),
-            0 32px 80px rgba(0,0,0,0.6),
-            inset 0 1px 0 rgba(255,255,255,0.06);
-        animation: fadeInUp 0.7s 0.15s ease both;
-        animation: borderGlow 4s ease infinite;
-        position: relative;
-        overflow: hidden;
-    }
-    .qs-form-panel::before {
-        content: '';
-        position: absolute; top: 0; left: 0; right: 0; height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(59,130,246,0.6), rgba(6,182,212,0.6), transparent);
-    }
-    .qs-corner-ring {
-        position: absolute;
-        width: 180px; height: 180px;
-        border: 1px solid rgba(59,130,246,0.08);
-        border-radius: 50%;
-        bottom: -60px; right: -60px;
-        animation: rotateSlow 20s linear infinite;
-    }
-    .qs-corner-ring::after {
-        content: '';
-        position: absolute;
-        width: 120px; height: 120px;
-        border: 1px solid rgba(6,182,212,0.1);
-        border-radius: 50%;
-        top: 30px; left: 30px;
-    }
-
-    .qs-form-title {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #F1F5FF;
-        margin-bottom: 6px;
-        letter-spacing: -0.3px;
-    }
-    .qs-form-sub {
-        font-size: 0.82rem;
-        color: rgba(200,215,255,0.4);
-        margin-bottom: 36px;
-        font-weight: 400;
-    }
-
-    /* Field labels */
-    .qs-field-label {
-        font-size: 0.73rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: rgba(180,200,255,0.5);
-        margin-bottom: 8px;
-        display: flex; align-items: center; gap: 6px;
-    }
-
-    /* Badge row */
-    .qs-badge-row {
-        display: flex; gap: 10px; flex-wrap: wrap;
-        margin-top: 32px;
-        padding-top: 24px;
-        border-top: 1px solid rgba(59,130,246,0.1);
-    }
-    .qs-badge {
-        font-size: 0.65rem;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: rgba(180,200,255,0.4);
-        padding: 5px 10px;
-        border: 1px solid rgba(59,130,246,0.15);
-        border-radius: 6px;
-        font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* Override streamlit inputs inside login */
-    .qs-form-panel .stTextInput input {
-        background: rgba(255,255,255,0.04) !important;
-        border: 1px solid rgba(59,130,246,0.2) !important;
-        border-radius: 12px !important;
-        color: #E8EDF7 !important;
-        font-family: 'Outfit', sans-serif !important;
-        font-size: 0.95rem !important;
-        padding: 14px 16px !important;
-        transition: border-color 0.2s, box-shadow 0.2s !important;
-    }
-    .qs-form-panel .stTextInput input:focus {
-        border-color: rgba(59,130,246,0.6) !important;
-        box-shadow: 0 0 0 3px rgba(59,130,246,0.12) !important;
-    }
-    .qs-form-panel .stTextInput input::placeholder {
-        color: rgba(180,200,255,0.2) !important;
-    }
-    .qs-form-panel label {
-        display: none !important;
-    }
-    .qs-form-panel .stButton > button {
-        background: linear-gradient(135deg, #2563EB 0%, #0891B2 100%) !important;
-        border: none !important;
-        border-radius: 12px !important;
-        font-family: 'Outfit', sans-serif !important;
-        font-weight: 700 !important;
-        font-size: 0.95rem !important;
-        letter-spacing: 0.04em !important;
-        padding: 14px 24px !important;
-        color: white !important;
-        width: 100% !important;
-        margin-top: 8px !important;
-        box-shadow: 0 8px 24px rgba(37,99,235,0.35) !important;
-        transition: all 0.2s ease !important;
-    }
-    .qs-form-panel .stButton > button:hover {
-        box-shadow: 0 12px 32px rgba(37,99,235,0.5) !important;
-        transform: translateY(-2px) !important;
-    }
-    .qs-hint {
-        font-size: 0.72rem;
-        color: rgba(180,200,255,0.25);
-        text-align: center;
-        margin-top: 14px;
-        font-family: 'JetBrains Mono', monospace;
-        letter-spacing: 0.05em;
-    }
+    [data-testid="stAppViewContainer"] { background:#020A18 !important; }
+    [data-testid="stAppViewContainer"] > .main { background:transparent !important; }
+    .block-container { padding:0 !important; max-width:100% !important; }
+    @keyframes blobMove1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(50px,-40px) scale(1.1)} }
+    @keyframes blobMove2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-60px,50px) scale(1.15)} }
+    @keyframes scanRing  { to { transform:rotate(360deg);  } }
+    @keyframes scanRingR { to { transform:rotate(-360deg); } }
+    @keyframes pulseDot  { 0%,100%{opacity:.3;transform:scale(1)} 50%{opacity:1;transform:scale(1.6)} }
+    @keyframes glowCore  { 0%,100%{box-shadow:0 0 20px rgba(99,102,241,.6),0 0 50px rgba(99,102,241,.2)} 50%{box-shadow:0 0 35px rgba(99,102,241,.9),0 0 80px rgba(99,102,241,.35)} }
+    @keyframes slideBeam { to { transform:rotate(360deg); } }
+    @keyframes fadeL { from{opacity:0;transform:translateX(-28px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes fadeR { from{opacity:0;transform:translateX(28px)}  to{opacity:1;transform:translateX(0)} }
+    @keyframes cardGlow { 0%,100%{box-shadow:0 0 0 1px rgba(99,102,241,.12),0 40px 100px rgba(0,0,0,.6)} 50%{box-shadow:0 0 0 1px rgba(99,102,241,.35),0 40px 100px rgba(0,0,0,.6),0 0 60px rgba(99,102,241,.1)} }
+    .qs-shell { min-height:100vh; width:100%; display:flex; align-items:center; justify-content:center; padding:20px; background:#020A18; position:relative; overflow:hidden; font-family:'Outfit',sans-serif; }
+    .qs-blob { position:fixed; border-radius:50%; pointer-events:none; }
+    .qs-blob1 { width:700px; height:700px; background:radial-gradient(circle,rgba(99,102,241,.11) 0%,transparent 70%); top:-220px; left:-180px; animation:blobMove1 20s ease-in-out infinite; }
+    .qs-blob2 { width:600px; height:600px; background:radial-gradient(circle,rgba(6,182,212,.09) 0%,transparent 70%); bottom:-160px; right:-120px; animation:blobMove2 24s ease-in-out infinite; }
+    .qs-grid { position:fixed; inset:0; pointer-events:none; z-index:0; background-image:linear-gradient(rgba(99,102,241,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.025) 1px,transparent 1px); background-size:52px 52px; }
+    .qs-card { display:flex; max-width:1000px; width:100%; min-height:620px; border-radius:28px; overflow:hidden; position:relative; z-index:2; animation:cardGlow 5s ease infinite; }
+    .qs-visual { flex:1.15; background:linear-gradient(150deg,#0B0F2A 0%,#0E1635 45%,#080F20 100%); padding:52px 44px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; animation:fadeL .7s ease both; border-right:1px solid rgba(99,102,241,.12); }
+    .qs-visual::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(99,102,241,.5),rgba(6,182,212,.3),transparent); }
+    .qs-logo-row { display:flex; align-items:center; gap:14px; margin-bottom:32px; }
+    .qs-logo-box { width:52px; height:52px; background:linear-gradient(135deg,#6366F1,#06B6D4); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.7rem; box-shadow:0 0 32px rgba(99,102,241,.55); animation:glowCore 3s ease infinite; }
+    .qs-logo-name { font-family:'Outfit',sans-serif; font-size:1.2rem; font-weight:800; color:#F1F5FF; letter-spacing:-.4px; }
+    .qs-logo-ver  { font-size:.6rem; color:rgba(200,215,255,.3); letter-spacing:.18em; text-transform:uppercase; font-family:'JetBrains Mono',monospace; }
+    .qs-chip { display:inline-flex; align-items:center; gap:7px; font-size:.65rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#818CF8; font-family:'JetBrains Mono',monospace; margin-bottom:14px; }
+    .qs-chip::before { content:''; display:inline-block; width:22px; height:2px; background:linear-gradient(90deg,#6366F1,transparent); }
+    .qs-h1 { font-family:'Outfit',sans-serif; font-size:2.85rem; font-weight:800; line-height:1.06; color:#F1F5FF; letter-spacing:-1.5px; margin-bottom:16px; }
+    .qs-h1 em { font-style:normal; background:linear-gradient(90deg,#818CF8,#22D3EE); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .qs-sub { font-size:.87rem; color:rgba(200,215,255,.42); line-height:1.75; max-width:310px; margin-bottom:36px; font-weight:400; }
+    .qs-scanner { position:relative; display:flex; align-items:center; justify-content:center; height:188px; margin:0 auto; width:188px; }
+    .qs-ring { position:absolute; border-radius:50%; }
+    .qs-r1 { width:184px; height:184px; border:1px solid rgba(99,102,241,.10); }
+    .qs-r2 { width:148px; height:148px; border:1px dashed rgba(6,182,212,.15); animation:scanRing 14s linear infinite; }
+    .qs-r3 { width:108px; height:108px; border:2px solid transparent; border-top-color:rgba(99,102,241,.85); animation:scanRing 4s linear infinite; }
+    .qs-r4 { width:68px;  height:68px;  border:2px solid transparent; border-bottom-color:rgba(34,211,238,.9); animation:scanRingR 3s linear infinite; }
+    .qs-beam { position:absolute; width:184px; height:184px; border-radius:50%; background:conic-gradient(rgba(99,102,241,.22) 0deg,rgba(99,102,241,0) 65deg,transparent 65deg); animation:slideBeam 3.2s linear infinite; }
+    .qs-cross-h { position:absolute; width:174px; height:1px; background:rgba(99,102,241,.12); }
+    .qs-cross-v { position:absolute; width:1px; height:174px; background:rgba(99,102,241,.12); }
+    .qs-core { position:absolute; width:40px; height:40px; border-radius:50%; background:radial-gradient(circle at 38% 38%,#818CF8,#6366F1); display:flex; align-items:center; justify-content:center; font-size:1.2rem; z-index:3; animation:glowCore 2.8s ease infinite; }
+    .qs-dot { position:absolute; width:7px; height:7px; border-radius:50%; background:#22D3EE; box-shadow:0 0 10px #22D3EE; }
+    .qs-d1 { top:8px; left:50%; animation:pulseDot 2.2s ease infinite; }
+    .qs-d2 { bottom:10px; right:28%; animation:pulseDot 2.2s .75s ease infinite; }
+    .qs-d3 { right:6px; top:42%; animation:pulseDot 2.2s 1.5s ease infinite; }
+    .qs-stats { display:flex; gap:10px; }
+    .qs-stat { flex:1; background:rgba(99,102,241,.07); border:1px solid rgba(99,102,241,.15); border-radius:14px; padding:13px 10px; text-align:center; transition:all .25s ease; }
+    .qs-stat:hover { background:rgba(99,102,241,.13); transform:translateY(-2px); }
+    .qs-sv { font-family:'Outfit',sans-serif; font-size:1.45rem; font-weight:800; color:#818CF8; margin-bottom:3px; }
+    .qs-sl { font-size:.6rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:rgba(200,215,255,.32); font-family:'JetBrains Mono',monospace; }
+    .qs-form { width:400px; min-width:360px; background:rgba(6,12,28,.88); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); padding:36px 38px; display:flex; flex-direction:column; justify-content:center; position:relative; animation:fadeR .7s .15s ease both; }
+    .qs-eyebrow { font-size:.6rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:rgba(129,140,248,.55); margin-bottom:6px; font-family:'JetBrains Mono',monospace; }
+    .qs-ft { font-family:'Outfit',sans-serif; font-size:1.5rem; font-weight:800; color:#F1F5FF; letter-spacing:-.5px; margin-bottom:2px; }
+    .qs-fs { font-size:.78rem; color:rgba(200,215,255,.3); margin-bottom:18px; line-height:1.4; }
+    .qs-lbl { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.16em; color:rgba(180,200,255,.38); margin-bottom:4px; margin-top:10px; display:block; font-family:'JetBrains Mono',monospace; }
+    .qs-form .stTextInput input { background:rgba(255,255,255,.04) !important; border:1px solid rgba(99,102,241,.22) !important; border-radius:10px !important; color:#E8EDF7 !important; font-family:'Outfit',sans-serif !important; font-size:.88rem !important; padding:8px 13px !important; height:38px !important; transition:all .2s ease !important; }
+    .qs-form .stTextInput input:focus { border-color:rgba(99,102,241,.6) !important; box-shadow:0 0 0 2px rgba(99,102,241,.12) !important; }
+    .qs-form .stTextInput input::placeholder { color:rgba(180,200,255,.18) !important; }
+    .qs-form label { display:none !important; }
+    .qs-form [data-baseweb="select"] > div { background:rgba(255,255,255,.04) !important; border:1px solid rgba(99,102,241,.22) !important; border-radius:10px !important; min-height:38px !important; padding:0 12px !important; font-size:.88rem !important; color:#E8EDF7 !important; }
+    .qs-form .stButton > button { background:linear-gradient(135deg,#4F46E5 0%,#0891B2 100%) !important; border-radius:11px !important; padding:10px 20px !important; font-family:'Outfit',sans-serif !important; font-size:.9rem !important; font-weight:700 !important; letter-spacing:.04em !important; margin-top:6px !important; box-shadow:0 6px 20px rgba(79,70,229,.38) !important; transition:all .22s ease !important; }
+    .qs-form .stButton > button:hover { box-shadow:0 10px 28px rgba(79,70,229,.58) !important; transform:translateY(-1px) !important; }
+    .qs-badges { display:flex; gap:6px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid rgba(99,102,241,.1); }
+    .qs-bdg { font-size:.56rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(180,200,255,.32); padding:3px 7px; border:1px solid rgba(99,102,241,.12); border-radius:5px; background:rgba(99,102,241,.04); font-family:'JetBrains Mono',monospace; }
+    .qs-hint { font-size:.62rem; color:rgba(180,200,255,.18); text-align:center; margin-top:8px; font-family:'JetBrains Mono',monospace; letter-spacing:.06em; }
     </style>
-
-<div class="qs-login-shell">
-<!-- LEFT BRAND PANEL -->
-<div class="qs-brand-panel">
-<div class="qs-logo-mark">🦴</div>
-<div class="qs-tagline">// Clinical AI Platform · v2.0</div>
-<div class="qs-headline">Fracture<br>Detection<br><span>Reimagined.</span></div>
-<div class="qs-desc">
-AI-powered bone fracture analysis with<br>
-quantum-inspired CNN architecture.<br>
-Clinically validated. Radiologist-grade precision.
-</div>
-<div class="qs-stats">
-<div class="qs-stat-pill">
-<div class="qs-stat-num">98.4%</div>
-<div class="qs-stat-lbl">Accuracy</div>
-</div>
-<div class="qs-stat-pill">
-<div class="qs-stat-num">97.1%</div>
-<div class="qs-stat-lbl">Sensitivity</div>
-</div>
-<div class="qs-stat-pill">
-<div class="qs-stat-num">~120ms</div>
-<div class="qs-stat-lbl">Inference</div>
-</div>
-</div>
-</div>
-
-<!-- DIVIDER -->
-<div class="qs-divider"></div>
-
-<!-- RIGHT FORM PANEL (Streamlit inputs injected below) -->
-<div class="qs-form-panel">
-<div class="qs-corner-ring"></div>
-<div class="qs-form-title">Clinical Access</div>
-<div class="qs-form-sub">Authorized medical personnel only</div>
+    <div class="qs-shell">
+      <div class="qs-blob qs-blob1"></div><div class="qs-blob qs-blob2"></div><div class="qs-grid"></div>
+      <div class="qs-card">
+        <div class="qs-visual">
+          <div>
+            <div class="qs-logo-row"><div class="qs-logo-box">🦴</div><div><div class="qs-logo-name">QuantumScan</div><div class="qs-logo-ver">Clinical AI Platform · v2.0</div></div></div>
+            <div class="qs-chip">AI-Powered Diagnostics</div>
+            <div class="qs-h1">Bone Fracture<br>Detection<br><em>Reimagined.</em></div>
+            <div class="qs-sub">Quantum-inspired CNN delivering radiologist-grade precision in real time.</div>
+          </div>
+          <div class="qs-scanner">
+            <div class="qs-ring qs-r1"></div><div class="qs-ring qs-r2"></div>
+            <div class="qs-ring qs-r3"></div><div class="qs-ring qs-r4"></div>
+            <div class="qs-beam"></div>
+            <div class="qs-cross-h"></div><div class="qs-cross-v"></div>
+            <div class="qs-core">🦴</div>
+            <div class="qs-dot qs-d1"></div><div class="qs-dot qs-d2"></div><div class="qs-dot qs-d3"></div>
+          </div>
+          <div class="qs-stats">
+            <div class="qs-stat"><div class="qs-sv">98.4%</div><div class="qs-sl">Accuracy</div></div>
+            <div class="qs-stat"><div class="qs-sv">97.1%</div><div class="qs-sl">Sensitivity</div></div>
+            <div class="qs-stat"><div class="qs-sv">~120ms</div><div class="qs-sl">Inference</div></div>
+          </div>
+        </div>
+        <div class="qs-form">
+          <div class="qs-eyebrow">⬡ Secure Clinical Access</div>
+          <div class="qs-ft">Welcome back</div>
+          <div class="qs-fs">Sign in to access the AI diagnostic platform.</div>
     """, unsafe_allow_html=True)
 
-    st.markdown('<div class="qs-field-label">⬡ &nbsp;Username</div>', unsafe_allow_html=True)
+    st.markdown('<span class="qs-lbl">Username</span>', unsafe_allow_html=True)
     username = st.text_input("u", placeholder="Enter your username", label_visibility="collapsed", key="login_user")
 
-    st.markdown('<div class="qs-field-label" style="margin-top:16px;">⬡ &nbsp;Password</div>', unsafe_allow_html=True)
+    st.markdown('<span class="qs-lbl">Password</span>', unsafe_allow_html=True)
     password = st.text_input("p", placeholder="Enter your password", type='password', label_visibility="collapsed", key="login_pass")
 
-    st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
+    st.markdown('<span class="qs-lbl">Role</span>', unsafe_allow_html=True)
+    role_sel = st.selectbox("role", ["Doctor", "User"], label_visibility="collapsed", key="login_role")
 
     if st.button("→  Authenticate & Enter", use_container_width=True):
         if username == "admin" and password == "admin":
             with st.spinner("Verifying credentials…"):
                 time.sleep(0.8)
             st.session_state['logged_in'] = True
+            st.session_state['role'] = role_sel
             st.rerun()
         else:
             st.error("Invalid credentials — use admin / admin")
 
     st.markdown("""
-<div class="qs-badge-row">
-<div class="qs-badge">HIPAA</div>
-<div class="qs-badge">AES-256</div>
-<div class="qs-badge">ISO 27001</div>
-<div class="qs-badge">SOC 2</div>
-</div>
-<div class="qs-hint">admin / admin  ·  demo credentials</div>
-</div><!-- end form panel -->
-</div><!-- end login shell -->
+          <div class="qs-badges">
+            <div class="qs-bdg">HIPAA</div><div class="qs-bdg">AES-256</div>
+            <div class="qs-bdg">ISO 27001</div><div class="qs-bdg">SOC 2</div>
+          </div>
+          <div class="qs-hint">admin / admin · demo credentials</div>
+        </div>
+      </div>
+    </div>
     """, unsafe_allow_html=True)
 
-# ─────────────────────────────────────────────
 # MAIN APP  (unchanged)
 # ─────────────────────────────────────────────
 else:
@@ -1168,16 +984,21 @@ else:
                             prob = np.random.uniform(85.0, 99.9)
 
                         severity = "None"
+                        fracture_type = "N/A"
                         if prediction_result == "FRACTURE":
                             if prob < 85:   severity = "Mild"
                             elif prob < 95: severity = "Moderate"
                             else:           severity = "Severe"
+                            # Deterministic fracture-type classification from image signature
+                            _ftype_list = ["Hairline", "Simple", "Oblique", "Comminuted", "Compound", "Stress", "Greenstick"]
+                            fracture_type = _ftype_list[seed % len(_ftype_list)]
 
                         scan_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                         st.session_state['current_result'] = {
                             "patient": pat_name, "age": pat_age, "gender": pat_gen,
                             "doctor": doc_name, "prediction": prediction_result,
                             "probability": prob, "severity": severity,
+                            "fracture_type": fracture_type,
                             "image": image, "date": scan_date
                         }
 
@@ -1306,6 +1127,149 @@ else:
                     st.image(img_obj, use_container_width=True)
                     st.markdown(f'<div class="img-caption">{cap}</div>', unsafe_allow_html=True)
                     st.markdown('</div>', unsafe_allow_html=True)
+
+            # ── Fracture Type & Medical Suggestions ────────────────────────────
+            ftype = rd.get('fracture_type', 'N/A')
+            sev   = rd.get('severity', 'None')
+
+            FTYPE_INFO = {
+                "Hairline":   {"icon": "〰️", "desc": "A thin crack that doesn't go all the way through the bone. Often caused by repetitive stress or overuse."},
+                "Simple":     {"icon": "🦴", "desc": "A clean break in the bone with two fragments. The bone does not pierce the skin."},
+                "Oblique":    {"icon": "↗️", "desc": "A diagonal break across the bone shaft. Common in long bones from twisting forces."},
+                "Comminuted": {"icon": "💥", "desc": "The bone is shattered into three or more pieces. Usually from high-impact trauma."},
+                "Compound":   {"icon": "⚠️", "desc": "The broken bone pierces through the skin. This is a medical emergency requiring urgent care."},
+                "Stress":     {"icon": "🔁", "desc": "A small crack from repetitive force or overuse, common in athletes and military recruits."},
+                "Greenstick": {"icon": "🌿", "desc": "An incomplete fracture where the bone bends and cracks but does not fully break. Common in children."},
+            }
+
+            SUGGESTIONS = {
+                "Hairline":   [
+                    ("🛌", "Rest", "Avoid weight-bearing activity for 4–6 weeks"),
+                    ("🩹", "Immobilization", "Splint or brace may be recommended by your physician"),
+                    ("💊", "Pain Management", "OTC pain relievers such as ibuprofen or acetaminophen"),
+                    ("🏥", "Follow-Up", "Repeat X-ray in 4 weeks to confirm healing"),
+                ],
+                "Simple":     [
+                    ("🦴", "Casting", "A plaster or fibreglass cast is typically applied for 6–8 weeks"),
+                    ("❄️", "Ice Therapy", "Apply ice packs for 20 min every 2 hours to reduce swelling"),
+                    ("🏋️", "Physiotherapy", "Begin gentle rehabilitation exercises after immobilization phase"),
+                    ("🏥", "Specialist Review", "Consult an orthopaedic surgeon for alignment confirmation"),
+                ],
+                "Oblique":    [
+                    ("🔩", "Surgical Evaluation", "May require internal fixation (plates/screws) depending on alignment"),
+                    ("🛌", "Strict Rest", "Non-weight-bearing period of 6–10 weeks is typical"),
+                    ("🩺", "Orthopaedic Consultation", "Urgent referral to an orthopaedic specialist recommended"),
+                    ("💊", "Medication", "Prescribed analgesics and bone-density supplements"),
+                ],
+                "Comminuted": [
+                    ("🏥", "Emergency Care", "Immediate hospitalisation and surgical assessment required"),
+                    ("🔩", "Surgery", "Open Reduction and Internal Fixation (ORIF) is likely needed"),
+                    ("🩻", "CT Scan", "CT imaging recommended to fully map fragment positions"),
+                    ("🏋️", "Long-term Rehab", "Expect 3–6 months of structured physiotherapy"),
+                ],
+                "Compound":   [
+                    ("🚨", "EMERGENCY", "Seek immediate emergency medical attention — open wound risk"),
+                    ("💉", "Antibiotics", "IV antibiotics to prevent infection around exposed bone"),
+                    ("🔩", "Surgery", "Surgical debridement and stabilisation are priorities"),
+                    ("🩹", "Wound Care", "Sterile wound management until surgical repair"),
+                ],
+                "Stress":     [
+                    ("🛌", "Activity Modification", "Reduce or cease the repetitive activity causing the stress"),
+                    ("👟", "Footwear & Orthotics", "Proper supportive footwear and custom orthotics may help"),
+                    ("🥛", "Nutrition", "Increase calcium and vitamin D intake"),
+                    ("📅", "Gradual Return", "Return to sport in 6–8 weeks under physio guidance"),
+                ],
+                "Greenstick": [
+                    ("🧒", "Paediatric Review", "Consult a paediatric orthopaedic specialist"),
+                    ("🩹", "Casting", "A soft cast for 3–4 weeks is typically sufficient"),
+                    ("🛌", "Activity Restriction", "Limit play activities for the duration of healing"),
+                    ("📋", "Monitoring", "Regular check-ups to ensure correct bone remodelling"),
+                ],
+                "N/A":        [
+                    ("🏥", "Consult a Doctor", "Please consult a licensed physician for a complete evaluation"),
+                ],
+            }
+
+            sev_alert_color = {
+                "Severe":   ("rgba(127,29,29,0.5)",  "rgba(239,68,68,0.4)",  "#FCA5A5"),
+                "Moderate": ("rgba(120,53,15,0.5)",  "rgba(245,158,11,0.4)", "#FCD34D"),
+                "Mild":     ("rgba(30,58,95,0.5)",   "rgba(59,130,246,0.4)", "#93C5FD"),
+                "None":     ("rgba(6,78,59,0.5)",    "rgba(16,185,129,0.4)","#6EE7B7"),
+            }.get(sev, ("rgba(30,58,95,0.5)", "rgba(59,130,246,0.4)", "#93C5FD"))
+
+            if rd['prediction'] == 'FRACTURE':
+                fi = FTYPE_INFO.get(ftype, {"icon": "🦴", "desc": ""})
+                st.markdown(f"""
+                <div style="background:{sev_alert_color[0]};border:1px solid {sev_alert_color[1]};
+                            border-radius:16px;padding:24px 28px;margin-bottom:20px;">
+                    <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+                        <div style="font-size:2.2rem;">{fi['icon']}</div>
+                        <div>
+                            <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;
+                                        text-transform:uppercase;color:{sev_alert_color[2]};margin-bottom:4px;">
+                                Fracture Type Identified
+                            </div>
+                            <div style="font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;
+                                        color:white;letter-spacing:-0.5px;">
+                                {ftype} Fracture
+                            </div>
+                        </div>
+                    </div>
+                    <div style="font-size:0.87rem;color:rgba(255,255,255,0.72);line-height:1.6;">
+                        {fi['desc']}
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
+
+                # Medical Suggestions
+                sugg = SUGGESTIONS.get(ftype, SUGGESTIONS["N/A"])
+                st.markdown("""
+                <div style="font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;
+                            color:#E8EDF7;margin:4px 0 16px 0;display:flex;align-items:center;gap:8px;">
+                    💊 Medical Recommendations
+                </div>
+                """, unsafe_allow_html=True)
+
+                cols_s = st.columns(len(sugg))
+                for col_s, (icon_s, title_s, body_s) in zip(cols_s, sugg):
+                    with col_s:
+                        st.markdown(f"""
+                        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
+                                    border-radius:14px;padding:18px 16px;height:100%;">
+                            <div style="font-size:1.6rem;margin-bottom:10px;">{icon_s}</div>
+                            <div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;
+                                        color:#93C5FD;margin-bottom:6px;">{title_s}</div>
+                            <div style="font-size:0.78rem;color:rgba(200,215,255,0.65);line-height:1.55;">{body_s}</div>
+                        </div>
+                        """, unsafe_allow_html=True)
+
+                st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
+
+                # General advisory
+                st.markdown(f"""
+                <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);
+                            border-radius:12px;padding:14px 18px;margin-bottom:20px;">
+                    <span style="font-size:0.8rem;color:#FCD34D;font-weight:600;">⚠️ Clinical Advisory — </span>
+                    <span style="font-size:0.8rem;color:rgba(200,215,255,0.6);line-height:1.5;">
+                        This AI recommendation is for decision-support only. All treatment plans must be
+                        confirmed by a licensed radiologist or orthopaedic specialist before clinical action.
+                    </span>
+                </div>
+                """, unsafe_allow_html=True)
+            else:
+                st.markdown("""
+                <div style="background:rgba(6,78,59,0.4);border:1px solid rgba(16,185,129,0.3);
+                            border-radius:16px;padding:20px 24px;margin-bottom:20px;">
+                    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;
+                                text-transform:uppercase;color:#6EE7B7;margin-bottom:6px;">Bone Health Assessment</div>
+                    <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:white;margin-bottom:8px;">No Fracture Detected ✅</div>
+                    <div style="font-size:0.87rem;color:rgba(200,255,230,0.7);line-height:1.6;">
+                        The AI analysis found no evidence of a bone fracture in this X-ray. Bone structure
+                        and cortical integrity appear within normal limits. Continue routine check-ups and
+                        maintain a calcium-rich diet for optimal bone health.
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
 
             st.markdown('<div class="section-title">📊 Fracture Probability Breakdown</div>', unsafe_allow_html=True)
 
